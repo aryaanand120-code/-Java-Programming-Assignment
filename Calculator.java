@@ -24,7 +24,6 @@ public class Calculator {
             System.out.println("Cannot divide by zero");
             return 0;
         }
-
         return (double) a / b;
     }
 
@@ -41,13 +40,35 @@ public class Calculator {
         System.out.print("Enter second number: ");
         int b = sc.nextInt();
 
-        System.out.println("\nAddition: " + calc.add(a, b));
+        System.out.print("Enter operator (+, -, *, /): ");
+        char operator = sc.next().charAt(0);
 
-        System.out.println("Subtraction: " + calc.subtract(a, b));
+        // Performing selected operation
+        switch (operator) {
 
-        System.out.println("Multiplication: " + calc.multiply(a, b));
+            case '+':
+                System.out.println("Addition: " + calc.add(a, b));
+                break;
 
-        System.out.println("Division: " + calc.divide(a, b));
+            case '-':
+                System.out.println("Subtraction: " + calc.subtract(a, b));
+                break;
+
+            case '*':
+                System.out.println("Multiplication: " + calc.multiply(a, b));
+                break;
+
+            case '/':
+                if (b == 0) {
+                    System.out.println("Cannot divide by zero");
+                } else {
+                    System.out.println("Division: " + calc.divide(a, b));
+                }
+                break;
+
+            default:
+                System.out.println("Invalid operator!");
+        }
 
         sc.close();
     }
